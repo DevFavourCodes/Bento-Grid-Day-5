@@ -1,0 +1,880 @@
+/* ============================================
+   DAY 5: MOBILE FIRST & MEDIA QUERIES
+   ============================================ */
+
+/* --- CSS Reset --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* --- CSS Variables --- */
+:root {
+    /* Primary Colors - Vibrant Indigo */
+    --color-primary: #6366f1;
+    --color-primary-dark: #4f46e5;
+    --color-primary-light: #818cf8;
+    
+    /* Secondary Colors - Warm Coral */
+    --color-secondary: #f97316;
+    --color-secondary-dark: #ea580c;
+    --color-secondary-light: #fb923c;
+    
+    /* Accent Colors - Teal */
+    --color-accent: #14b8a6;
+    --color-accent-dark: #0d9488;
+    
+    /* Background Colors */
+    --color-bg-primary: #fafafa;
+    --color-bg-secondary: #f4f4f5;
+    --color-bg-card: #ffffff;
+    --color-bg-dark: #18181b;
+    
+    /* Text Colors */
+    --color-text-primary: #18181b;
+    --color-text-secondary: #52525b;
+    --color-text-muted: #a1a1aa;
+    --color-text-inverse: #ffffff;
+    
+    /* Border & Shadow */
+    --color-border: #e4e4e7;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    
+    /* Spacing Scale */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 350ms ease;
+}
+
+/* --- Typography with Fluid Font Sizes --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary);
+}
+
+/* Fluid Typography using clamp() */
+h1 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+h2 {
+    font-size: clamp(1.25rem, 3.5vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+}
+
+h3 {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+h4 {
+    font-size: clamp(0.875rem, 2vw, 1.125rem);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+p {
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================
+   DAY 5: MOBILE-FIRST HEADER
+   ============================================ */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    background-color: var(--color-bg-card);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.logo img {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+}
+
+.logo h1 {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+}
+
+/* Hide nav on mobile */
+nav {
+    display: none;
+}
+
+.cart-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-sm);
+}
+
+.cart-btn:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.cart-btn:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.cart-count {
+    background-color: var(--color-secondary);
+    color: white;
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   DAY 5: MOBILE-FIRST HERO
+   ============================================ */
+
+.hero {
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+}
+
+.hero h2 {
+    font-size: clamp(1.75rem, 6vw, 3rem);
+    margin-bottom: var(--space-md);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero p {
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   DAY 5: MOBILE-FIRST BENTO GRID (Single Column)
+   ============================================ */
+
+.products {
+    padding: var(--space-xl) var(--space-lg);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.products > h2 {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+    color: var(--color-text-primary);
+}
+
+/* Single column stack on mobile */
+.bento-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+}
+
+/* --- Product Card Base Styles --- */
+.product-card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-base);
+}
+
+.product-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.product-image {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.product-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.5rem;
+    background-color: var(--color-secondary);
+    color: white;
+    border-radius: var(--radius-sm);
+    width: fit-content;
+}
+
+.product-info h3 {
+    font-size: 1.125rem;
+    color: var(--color-text-primary);
+}
+
+.product-description {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: var(--space-sm);
+    gap: var(--space-sm);
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.btn-buy {
+    padding: 0.5rem 1rem;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-buy::after {
+    content: '→';
+    transition: transform var(--transition-fast);
+}
+
+.btn-buy:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-buy:hover::after {
+    transform: translateX(3px);
+}
+
+.btn-buy:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Reset featured/wide/tall cards for mobile */
+.product-card--featured,
+.product-card--wide,
+.product-card--tall {
+    grid-column: auto;
+    grid-row: auto;
+}
+
+.product-card--featured .product-image,
+.product-card--wide .product-image,
+.product-card--tall .product-image {
+    height: 200px;
+    flex: none;
+}
+
+.product-card--featured,
+.product-card--wide {
+    flex-direction: column;
+}
+
+.product-card--featured .product-info,
+.product-card--wide .product-info {
+    padding: var(--space-md);
+}
+
+.product-card--featured h3,
+.product-card--wide h3,
+.product-card--tall h3 {
+    font-size: 1.125rem;
+}
+
+.product-card--featured .product-description,
+.product-card--wide .product-description,
+.product-card--tall .product-description {
+    font-size: 0.875rem;
+    -webkit-line-clamp: 2;
+}
+
+.product-card--featured .price,
+.product-card--wide .price,
+.product-card--tall .price {
+    font-size: 1.25rem;
+}
+
+.product-card--featured .btn-buy,
+.product-card--wide .btn-buy,
+.product-card--tall .btn-buy {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* ============================================
+   DAY 5: MOBILE-FIRST ABOUT SECTION
+   ============================================ */
+
+.about {
+    padding: var(--space-xl) var(--space-lg);
+    background-color: var(--color-bg-secondary);
+}
+
+.about > h2 {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature {
+    text-align: center;
+    padding: var(--space-lg);
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    transition: all var(--transition-base);
+}
+
+.feature:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.feature h3 {
+    color: var(--color-primary);
+}
+
+/* ============================================
+   DAY 5: MOBILE-FIRST FOOTER
+   ============================================ */
+
+footer {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-inverse);
+    padding: var(--space-xl) var(--space-lg);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand img {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.footer-brand p {
+    color: var(--color-text-muted);
+}
+
+.footer-links h4,
+.footer-newsletter h4 {
+    color: white;
+    margin-bottom: var(--space-md);
+}
+
+.footer-links li {
+    margin-bottom: var(--space-sm);
+}
+
+.footer-links a {
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+    color: var(--color-primary-light);
+}
+
+.footer-newsletter form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.footer-newsletter input {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+    transition: border-color var(--transition-fast);
+}
+
+.footer-newsletter input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.footer-newsletter input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.footer-newsletter button {
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: all var(--transition-base);
+}
+
+.footer-newsletter button:hover {
+    background-color: var(--color-primary-light);
+    transform: translateY(-2px);
+}
+
+.footer-newsletter button:active {
+    transform: translateY(0);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: var(--space-xl);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+/* ============================================
+   DAY 5: TABLET BREAKPOINT (min-width: 768px)
+   ============================================ */
+
+@media (min-width: 768px) {
+    /* Show navigation */
+    nav {
+        display: block;
+    }
+    
+    nav ul {
+        display: flex;
+        gap: var(--space-xl);
+    }
+    
+    nav a {
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        transition: color var(--transition-fast);
+        position: relative;
+    }
+    
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--color-primary);
+        transition: width var(--transition-base);
+    }
+    
+    nav a:hover {
+        color: var(--color-primary);
+    }
+    
+    nav a:hover::after {
+        width: 100%;
+    }
+    
+    /* Header padding */
+    header {
+        padding: var(--space-lg) var(--space-2xl);
+    }
+    
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    /* Hero padding */
+    .hero {
+        padding: var(--space-2xl) var(--space-xl);
+    }
+    
+    /* Products padding */
+    .products {
+        padding: var(--space-2xl) var(--space-xl);
+    }
+    
+    /* 2-column grid on tablet */
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        gap: var(--space-lg);
+    }
+    
+    /* Featured card spans 2 columns on tablet */
+    .product-card--featured {
+        grid-column: span 2;
+        flex-direction: row;
+    }
+    
+    .product-card--featured .product-image {
+        flex: 1;
+        height: auto;
+    }
+    
+    .product-card--featured .product-info {
+        flex: 1;
+        padding: var(--space-lg);
+    }
+    
+    /* Wide card */
+    .product-card--wide {
+        grid-column: span 2;
+        flex-direction: row;
+    }
+    
+    .product-card--wide .product-image {
+        flex: 1;
+        height: auto;
+    }
+    
+    .product-card--wide .product-info {
+        flex: 1;
+        padding: var(--space-lg);
+    }
+    
+    /* Tall card */
+    .product-card--tall {
+        grid-row: span 2;
+    }
+    
+    .product-card--tall .product-image {
+        height: 250px;
+    }
+    
+    /* Features in row */
+    .features {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-lg);
+    }
+    
+    .feature {
+        flex: 1 1 calc(50% - var(--space-lg));
+    }
+    
+    /* Footer in row */
+    .footer-content {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-xl);
+    }
+    
+    .footer-brand {
+        flex: 1 1 100%;
+    }
+    
+    .footer-links,
+    .footer-newsletter {
+        flex: 1;
+    }
+    
+    .footer-newsletter form {
+        flex-direction: row;
+    }
+}
+
+/* ============================================
+   DAY 5: DESKTOP BREAKPOINT (min-width: 1024px)
+   ============================================ */
+
+@media (min-width: 1024px) {
+    /* Hero padding */
+    .hero {
+        padding: var(--space-3xl) var(--space-xl);
+    }
+    
+    /* Products padding */
+    .products {
+        padding: var(--space-3xl) var(--space-2xl);
+    }
+    
+    /* 4-column bento grid */
+    .bento-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, 280px);
+        gap: var(--space-lg);
+    }
+    
+    /* Reset all cards */
+    .product-card {
+        flex-direction: column;
+    }
+    
+    .product-card .product-image {
+        flex: 1;
+        height: auto;
+    }
+    
+    .product-card .product-info {
+        flex-shrink: 0;
+        padding: var(--space-md);
+    }
+    
+    /* Featured card 2x2 */
+    .product-card--featured {
+        grid-column: span 2;
+        grid-row: span 2;
+        flex-direction: row;
+    }
+    
+    .product-card--featured .product-image {
+        flex: 1.2;
+    }
+    
+    .product-card--featured .product-info {
+        flex: 1;
+        padding: var(--space-xl);
+        justify-content: center;
+    }
+    
+    .product-card--featured h3 {
+        font-size: 1.5rem;
+    }
+    
+    .product-card--featured .product-description {
+        font-size: 1rem;
+        -webkit-line-clamp: 3;
+    }
+    
+    .product-card--featured .price {
+        font-size: 1.5rem;
+    }
+    
+    .product-card--featured .btn-buy {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    /* Wide card 2x1 */
+    .product-card--wide {
+        grid-column: span 2;
+        grid-row: auto;
+        flex-direction: row;
+    }
+    
+    .product-card--wide .product-image {
+        flex: 1;
+    }
+    
+    .product-card--wide .product-info {
+        flex: 1;
+        justify-content: center;
+    }
+    
+    /* Tall card 1x2 */
+    .product-card--tall {
+        grid-row: span 2;
+    }
+    
+    .product-card--tall .product-image {
+        flex: 1.5;
+    }
+    
+    /* Features 3 columns */
+    .features {
+        flex-wrap: nowrap;
+    }
+    
+    .feature {
+        flex: 1;
+    }
+    
+    /* Footer 3 columns */
+    .footer-content {
+        flex-wrap: nowrap;
+    }
+    
+    .footer-brand {
+        flex: 2;
+    }
+    
+    .footer-links {
+        flex: 1;
+    }
+    
+    .footer-newsletter {
+        flex: 1.5;
+    }
+}
